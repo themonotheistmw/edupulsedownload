@@ -1,8 +1,6 @@
 name: Publish signed School APK
 on:
-  push:
-    branches: [main]
-    paths: ['downloads/app-release.apk']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,10 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify signed release and publish
+      - name: Verify and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          echo '03ec2e39ef09402916e70344d8d9d3bbb63879909f2263a70db17994034a6e2e  downloads/app-release.apk' | sha256sum -c -
-          gh release create v3.2.2 downloads/app-release.apk --target "$GITHUB_SHA" --title 'EduPulse School 3.2.2' --notes 'Signed Android app for school staff and families.'
+          src=EduPulse-School-3.2.15-50592705474.apk
+          echo "ae20d34f0a4eb8c8b040d677c472f1a0dfc04b0159348088c65810efa5ea1f06  $src" | sha256sum -c -
+          cp "$src" EduPulse-School-3.2.15.apk
+          gh release create v3.2.15 EduPulse-School-3.2.15.apk --target "$GITHUB_SHA" --title "EduPulse School 3.2.15" --notes "Signed Android app for school staff and families."
